@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EM · Plataformas & Dispositivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;--white:#fff;--navy:#0f172a;--slate:#334155;--muted:#64748b;
+  --border:#e2e8f0;--border2:#f1f5f9;
+  --fix:#059669;--fix-bg:#ecfdf5;--fix-bd:#a7f3d0;
+  --sa:#7c3aed;--sa-bg:#f5f3ff;--sa-bd:#ddd6fe;
+  --sb:#d97706;--sb-bg:#fffbeb;--sb-bd:#fde68a;
+  --err:#dc2626;--err-bg:#fef2f2;
+  --el:#64748b;--el-bg:#f1f5f9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--navy);font-size:13px;line-height:1.5;min-height:100vh}
+#bar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.bl{display:flex;align-items:center;gap:9px}
+.bdot{width:7px;height:7px;border-radius:50%;background:#7c3aed}
+.btitle{font-size:14px;font-weight:600;letter-spacing:-.2px}
+.bsub{font-size:11px;color:var(--muted)}
+.bsep{color:var(--border);font-size:14px}
+.br-side{display:flex;align-items:center;gap:8px}
+.wkpill{display:flex;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:2px 3px;gap:1px}
+.wkpill span{font-size:10.5px;color:var(--muted);padding:0 7px;font-weight:500}
+.wkb{border:none;background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;padding:4px 13px;border-radius:18px;transition:all .15s;letter-spacing:.3px}
+#btnA.on{background:var(--sa);color:#fff}#btnB.on{background:var(--sb);color:#fff}
+#btnA,#btnB{color:var(--muted)}
+.iconbtn{border:1px solid var(--border);background:var(--white);border-radius:7px;padding:5px 11px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;cursor:pointer;color:var(--slate);display:flex;align-items:center;gap:5px;transition:all .15s}
+.iconbtn:hover{border-color:var(--slate)}
+#nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;padding:0 24px;position:sticky;top:52px;z-index:100;overflow-x:auto}
+.ntab{border:none;background:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;padding:10px 13px;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.ntab:hover{color:var(--slate)}.ntab.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
+#main{max-width:1440px;margin:0 auto;padding:22px 24px}
+.sec{display:none}.sec.on{display:block;animation:up .18s ease}
+@keyframes up{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.stitle{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-bottom:2px}
+.ssub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);border-radius:12px;padding:24px;width:480px;max-width:95vw;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{border:none;background:none;cursor:pointer;font-size:18px;color:var(--muted);padding:2px 6px;border-radius:4px}
+.modal-close:hover{background:var(--bg)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-family:'Inter',sans-serif;font-size:13px;color:var(--navy);background:var(--white);outline:none;transition:border .15s}
+.field input:focus,.field select:focus{border-color:var(--navy)}
+.field-row{display:flex;gap:10px}.field-row .field{flex:1}
+.btn{border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;border-radius:7px;padding:7px 16px;font-size:12.5px;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--slate)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--slate)}.btn-outline:hover{border-color:var(--navy);color:var(--navy)}
+.btn-red{background:#fee2e2;color:#dc2626;border:1px solid #fecaca}.btn-red:hover{background:#fecaca}
+.btn-sm{padding:4px 10px;font-size:11px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.ch{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct{font-size:13px;font-weight:600;color:var(--navy)}
+.cb{padding:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+.sv{font-size:24px;font-weight:700;letter-spacing:-1px}.sl{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.bann{border-radius:9px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.bann.a{background:var(--sa-bg);border:1px solid var(--sa-bd)}.bann.b{background:var(--sb-bg);border:1px solid var(--sb-bd)}
+.bann-tag{border-radius:4px;padding:2px 9px;font-size:10px;font-weight:700;letter-spacing:.4px;flex-shrink:0;margin-top:1px}
+.bann.a .bann-tag{background:var(--sa);color:#fff}.bann.b .bann-tag{background:var(--sb);color:#fff}
+.bann-t{font-size:13px;font-weight:600;margin-bottom:2px}.bann-s{font-size:11.5px;color:var(--muted)}
+.bann-pills{display:flex;flex-wrap:wrap;gap:3px;margin-left:auto;align-items:center}
+.bp{border-radius:14px;padding:2px 8px;font-size:10.5px;font-weight:600;border:1px solid}
+.bp.a{background:var(--sa-bg);color:var(--sa);border-color:var(--sa-bd)}.bp.b{background:var(--sb-bg);color:var(--sb);border-color:var(--sb-bd)}
+.twrap{overflow-x:auto;border-radius:9px;border:1px solid var(--border);background:var(--white)}
+.tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+.tbl th{padding:8px 5px;text-align:center;font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);background:var(--bg)}
+.tbl td{border-bottom:1px solid var(--border2);padding:3px;vertical-align:middle;min-width:74px}
+.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:#fafbff}
+.pcell{background:var(--bg)!important;font-size:9px;font-weight:600;color:var(--muted);text-align:center;min-width:60px!important;padding:4px!important}
+.ev{border-radius:4px;padding:3px 5px;min-height:36px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ev-fix{background:var(--fix-bg);border-left:2px solid var(--fix)}
+.ev-a{background:var(--sa-bg);border-left:2px solid var(--sa)}
+.ev-b{background:var(--sb-bg);border-left:2px solid var(--sb)}
+.ev-fix-a{background:linear-gradient(135deg,var(--fix-bg) 55%,var(--sa-bg) 55%);border-left:2px solid var(--fix)}
+.ev-fix-b{background:linear-gradient(135deg,var(--fix-bg) 55%,var(--sb-bg) 55%);border-left:2px solid var(--fix)}
+.ev-el{background:var(--el-bg);border-left:2px solid var(--el)}
+.ev-name{font-weight:700;font-size:10px;color:var(--navy)}.ev-tc{font-size:9px;color:var(--muted);margin-top:1px}
+.ev-tags{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.ev-tag{font-size:7.5px;font-weight:700;border-radius:2px;padding:1px 3px;color:#fff}
+.ev-conf{outline:2px solid var(--err);outline-offset:-1px}
+.ev-conf::after{content:'⚠';font-size:6px;position:absolute;top:1px;right:2px;color:var(--err)}
+.dinner-row{background:#fffbeb;color:#92400e;text-align:center;font-size:9.5px;font-weight:600;padding:5px;font-style:italic;border-bottom:1px solid var(--sb-bd)}
+.leg{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);font-weight:500}
+.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.daynav{display:flex;gap:3px;margin-bottom:14px;flex-wrap:wrap}
+.dtab{border:1px solid var(--border);background:var(--white);border-radius:6px;padding:5px 13px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;cursor:pointer;color:var(--muted);transition:all .14s}
+.dtab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:11.5px;color:var(--slate);margin-bottom:12px}
+.dtbl{width:100%;border-collapse:collapse;font-size:11px}
+.dtbl th{background:var(--navy);color:#fff;padding:7px 10px;text-align:left;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.dtbl td{padding:7px 10px;border-bottom:1px solid var(--border2);vertical-align:middle}
+.dtbl tr:last-child td{border-bottom:none}.dtbl tr:hover td{background:var(--bg)}
+.rooms-dots{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.rdot{width:13px;height:13px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:6.5px;font-weight:800;color:#fff;flex-shrink:0}
+.rcard{border-radius:9px;overflow:hidden;border:1px solid var(--border)}
+.rhdr{padding:8px 13px;display:flex;align-items:center;gap:7px;color:#fff;font-size:12px;font-weight:600}
+.rbd{padding:10px}
+.rev{border-radius:4px;padding:5px 8px;margin-bottom:4px;font-size:10.5px;border:1px solid rgba(0,0,0,.07)}
+.rev-hd{font-weight:700;color:var(--navy)}.rev-sub{font-size:9.5px;color:var(--muted);margin-top:1px}
+.pr{margin-bottom:9px}
+.prh{display:flex;justify-content:space-between;margin-bottom:3px;font-size:11px}
+.prl{font-weight:600;color:var(--slate)}.prv{font-weight:700;color:var(--navy);font-family:monospace}
+.prb{height:5px;background:var(--border2);border-radius:3px;overflow:hidden}
+.prf{height:100%;border-radius:3px;transition:width .5s}
+.cfl{background:var(--err-bg);border:1px solid #fecaca;border-radius:6px;padding:9px 12px;margin-bottom:7px;font-size:11px}
+.cfl-hd{font-weight:700;color:var(--err);margin-bottom:3px}
+.dev-type-btn{border:1px solid var(--border);background:var(--white);border-radius:7px;padding:8px 14px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s}
+.dev-type-btn.on{border-color:var(--navy);background:var(--bg);color:var(--navy)}
+.dev-type-btn:hover{border-color:var(--slate)}
+.dev-type-icon{font-size:22px}
+.dev-type-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.dev-item{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dev-icon{font-size:22px;flex-shrink:0}
+.dev-badge{border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700}
+.dev-map-room{border-radius:9px;border:2px solid;padding:12px;margin-bottom:12px}
+.dev-map-devices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dev-chip{border-radius:5px;padding:4px 9px;font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer}
+.ulog-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border2)}
+.ulog-row:last-child{border-bottom:none}
+.ulog-time{font-size:10px;color:var(--muted);font-family:monospace;flex-shrink:0;padding-top:1px;min-width:80px}
+.ulog-icon{font-size:16px;flex-shrink:0}
+.ulog-info{flex:1}
+.ulog-title{font-size:12px;font-weight:600;color:var(--navy)}
+.ulog-sub{font-size:11px;color:var(--muted)}
+.tl-grid{display:grid;grid-template-columns:80px repeat(5,1fr);gap:2px;font-size:10px}
+.tl-hd{font-weight:600;color:var(--muted);padding:4px;text-align:center}
+.tl-per{font-weight:600;color:var(--slate);padding:4px;display:flex;align-items:center}
+.tl-cell{border-radius:4px;min-height:36px;padding:3px;cursor:pointer;transition:all .15s}
+.tl-cell:hover{filter:brightness(.92)}
+.plan-sec{margin-bottom:24px}
+.plan-sec-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:8px}
+.plan-principle{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:14px 16px;margin-bottom:9px;display:flex;gap:12px}
+.plan-p-icon{font-size:26px;flex-shrink:0}
+.plan-p-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.plan-p-text{font-size:12px;color:var(--slate);line-height:1.65}
+.plan-p-tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;margin-right:3px;margin-top:4px}
+.plan-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.plan-tbl th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.plan-tbl td{padding:9px 12px;border-bottom:1px solid var(--border2);vertical-align:top}
+.plan-tbl tr:last-child td{border-bottom:none}.plan-tbl tr:hover td{background:var(--bg)}
+.goal-card{border-radius:9px;padding:14px;border:1px solid;margin-bottom:10px}
+.goal-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.goal-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.goal-text{font-size:12px;color:var(--slate);line-height:1.6}
+.dev-stat-card{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:14px;display:flex;align-items:center;gap:12px}
+.dev-stat-icon{font-size:28px}
+.dev-stat-v{font-size:22px;font-weight:700;color:var(--navy)}
+.dev-stat-l{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-top:1px}
+.rott{width:100%;border-collapse:collapse;font-size:11.5px}
+.rott th{text-align:left;padding:7px 10px;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);background:var(--bg)}
+.rott td{padding:8px 10px;border-bottom:1px solid var(--border2);vertical-align:middle}
+.rott tr:last-child td{border-bottom:none}.rott tr:hover td{background:var(--bg)}
+@media(max-width:900px){.stats,.g3,.g5{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}#main{padding:14px 12px}#bar,#nav{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div class="bl">
+    <div class="bdot"></div>
+    <span class="btitle">EE Prof. Luiz Simioni Sobrinho · Ensino Médio</span>
+    <span class="bsep">·</span>
+    <span class="bsub">Plataformas Digitais · Tarefas SP · Dispositivos</span>
+  </div>
+  <div class="br-side">
+    <span id="topDate" style="font-size:10.5px;color:var(--muted)"></span>
+    <div class="wkpill">
+      <span>Semana</span>
+      <button class="wkb on" id="btnA" onclick="setWeek('A')">A</button>
+      <button class="wkb" id="btnB" onclick="setWeek('B')">B</button>
+    </div>
+    <button class="iconbtn" onclick="openSettings()">⚙ Salas</button>
+    <button class="iconbtn" onclick="exportHTML()">↓ Exportar</button>
+  </div>
+</div>
+
+<div id="nav">
+  <button class="ntab on" onclick="goTab('cronograma',this)">Cronograma</button>
+  <button class="ntab" onclick="goTab('distribuicao',this)">Distribuição</button>
+  <button class="ntab" onclick="goTab('ambientes',this)">Ambientes</button>
+  <button class="ntab" onclick="goTab('dispositivos',this)">Dispositivos</button>
+  <button class="ntab" onclick="goTab('plano',this)">Plano de Ação</button>
+  <button class="ntab" onclick="goTab('analise',this)">Análise</button>
+</div>
+
+<div class="modal-bg" id="settingsModal">
+  <div class="modal">
+    <div class="modal-title">⚙ Configurar Salas <button class="modal-close" onclick="closeSettings()">✕</button></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Edite os nomes e cores dos ambientes tecnológicos.</p>
+    <div id="roomFields"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn btn-outline" onclick="closeSettings()">Cancelar</button>
+      <button class="btn btn-dark" onclick="saveSettings()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="devModal">
+  <div class="modal">
+    <div class="modal-title" id="devModalTitle">Dispositivo <button class="modal-close" onclick="closeDevModal()">✕</button></div>
+    <div id="devModalBody"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn btn-outline" onclick="closeDevModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- CRONOGRAMA -->
+<div id="sec-cronograma" class="sec on">
+  <div class="stitle">Cronograma de Plataformas</div>
+  <div class="ssub">Sessões fixas toda semana + Tarefas SP do rodízio semanal · Turno da tarde/noite 14h30–21h30</div>
+  <div id="bann1" class="bann a"></div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:var(--fix)"></div>Plataforma Fixa</div>
+    <div class="li"><div class="ld" style="background:var(--sa)"></div>Tarefas SP · Sem. A</div>
+    <div class="li"><div class="ld" style="background:var(--sb)"></div>Tarefas SP · Sem. B</div>
+    <div class="li"><div class="ld" style="background:var(--el)"></div>ELETIVA</div>
+    <div class="li"><div class="ld" style="background:var(--err)"></div>⚠ &gt;5 salas</div>
+  </div>
+  <div class="daynav" id="dayNav1"></div>
+  <div id="dayContent"></div>
+</div>
+
+<!-- DISTRIBUIÇÃO -->
+<div id="sec-distribuicao" class="sec">
+  <div class="stitle">Distribuição Logística</div>
+  <div class="ssub">Absorção da demanda pelos 5 ambientes na semana vigente</div>
+  <div id="bann2" class="bann a" style="margin-bottom:12px"></div>
+  <div class="note"><strong>Prioridade:</strong> Plataformas Fixas (Red.Leit · Inglês) têm prioridade máxima. Tarefas SP preenchem as salas restantes. Sala de Vídeo absorve excedente. ELETIVA e aulas técnicas especializadas não entram no cômputo de plataformas.</div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card">
+      <div class="ch"><span class="ct">Demanda por período · Semana <span id="dist-wk">A</span></span></div>
+      <div style="overflow-x:auto"><table class="dtbl" id="demandTbl"></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">⚠ Conflitos detectados</span></div>
+      <div class="cb" id="conflictPanel"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">Mapa de alocação por período</span></div>
+    <div class="cb"><div id="allocMap"></div></div>
+  </div>
+</div>
+
+<!-- AMBIENTES -->
+<div id="sec-ambientes" class="sec">
+  <div class="stitle">Ambientes Tecnológicos</div>
+  <div class="ssub">5 ambientes · clique em ⚙ Salas para editar nomes e cores</div>
+  <div class="g5" id="roomCards" style="margin-bottom:14px"></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><span class="ct">Utilização por ambiente</span></div><div class="cb" id="roomStats"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Sessões por plataforma fixa</span></div><div class="cb" id="platStats"></div></div>
+  </div>
+</div>
+
+<!-- DISPOSITIVOS -->
+<div id="sec-dispositivos" class="sec">
+  <div class="stitle">Gestão de Dispositivos</div>
+  <div class="ssub">Cadastre, vincule e registre o uso de computadores, tablets, celulares e notebooks</div>
+  <div style="display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border)">
+    <button class="ntab on" id="dstab-reg" onclick="showDevTab('registro',this)">Cadastro</button>
+    <button class="ntab" id="dstab-uso" onclick="showDevTab('uso',this)">Registrar Uso</button>
+    <button class="ntab" id="dstab-mapa" onclick="showDevTab('mapa',this)">Mapa Visual</button>
+    <button class="ntab" id="dstab-hist" onclick="showDevTab('hist',this)">Histórico</button>
+  </div>
+
+  <div id="dtab-registro">
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><span class="ct">Cadastrar Dispositivo</span></div>
+        <div class="cb">
+          <div class="dev-type-row" id="devTypeSel">
+            <button class="dev-type-btn on" onclick="selDevType('COMP',this)"><span class="dev-type-icon">💻</span>Computador</button>
+            <button class="dev-type-btn" onclick="selDevType('TAB',this)"><span class="dev-type-icon">🖥️</span>Tablet</button>
+            <button class="dev-type-btn" onclick="selDevType('CEL',this)"><span class="dev-type-icon">📱</span>Celular</button>
+            <button class="dev-type-btn" onclick="selDevType('NOTE',this)"><span class="dev-type-icon">💾</span>Notebook</button>
+          </div>
+          <div class="field"><label>Identificação / Número</label><input type="text" id="devLabel" placeholder="Ex: Computador 01, Tablet A3…"></div>
+          <div class="field-row">
+            <div class="field"><label>Ambiente</label><select id="devRoom"><option value="">— selecione —</option></select></div>
+            <div class="field"><label>Quantidade</label><input type="number" id="devQty" value="1" min="1" max="50"></div>
+          </div>
+          <div class="field"><label>Observação (opcional)</label><input type="text" id="devObs" placeholder="Estado, patrimônio…"></div>
+          <button class="btn btn-dark" onclick="addDevice()" style="width:100%">+ Adicionar Dispositivo</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Dispositivos Cadastrados</span><span id="devCount" style="font-size:11px;color:var(--muted)">0 dispositivos</span></div>
+        <div class="cb" id="devList" style="max-height:360px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dtab-uso" style="display:none">
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><span class="ct">Registrar Sessão de Uso</span></div>
+        <div class="cb">
+          <div class="field"><label>Tipo de Dispositivo</label>
+            <select id="useDevType">
+              <option value="COMP">💻 Computador</option>
+              <option value="TAB">🖥️ Tablet</option>
+              <option value="CEL">📱 Celular</option>
+              <option value="NOTE">💾 Notebook</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Quantidade</label><input type="number" id="useQty" value="1" min="1"></div>
+            <div class="field"><label>Ambiente</label><select id="useRoom"><option value="">— selecione —</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Turma</label>
+              <select id="useCls">
+                <option value="">— turma —</option>
+                <option>1A</option><option>1B</option><option>1C</option>
+                <option>2C</option><option>3H</option>
+                <option>2ADM</option><option>2DES</option><option>3ADM</option><option>3DES</option>
+              </select>
+            </div>
+            <div class="field"><label>Período</label>
+              <select id="usePer">
+                <option value="1">1ª · 14h30–15h20</option>
+                <option value="2">2ª · 15h20–16h10</option>
+                <option value="3">3ª · 16h20–17h10</option>
+                <option value="4">4ª · 17h10–18h00</option>
+                <option value="5">5ª · 18h00–18h50</option>
+                <option value="6">6ª · 19h50–20h40</option>
+                <option value="7">7ª · 20h40–21h30</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Dia</label>
+              <select id="useDay"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select>
+            </div>
+            <div class="field"><label>Semana</label>
+              <select id="useWk"><option value="A">Semana A</option><option value="B">Semana B</option></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Professor</label><input type="text" id="useTeacher" placeholder="Nome do professor"></div>
+            <div class="field"><label>Componente</label><input type="text" id="useSub" placeholder="Ex: Redação e Leitura"></div>
+          </div>
+          <div class="field"><label>Finalidade</label>
+            <select id="useGoal">
+              <option value="rl">Red.Leit (Plataforma Fixa)</option>
+              <option value="ing">Inglês (Plataforma Fixa)</option>
+              <option value="tsp">Tarefas SP</option>
+              <option value="pesq">Pesquisa / Projeto</option>
+              <option value="aval">Avaliação Digital</option>
+              <option value="outr">Outra atividade</option>
+            </select>
+          </div>
+          <button class="btn btn-dark" onclick="registerUsage()" style="width:100%;margin-top:4px">✓ Registrar Uso</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Resumo Rápido</span></div>
+        <div class="cb" id="useSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dtab-mapa" style="display:none">
+    <div class="note">Visualização dos dispositivos por ambiente. Clique em um chip para ver o histórico de uso.</div>
+    <div id="devMapView"></div>
+  </div>
+
+  <div id="dtab-hist" style="display:none">
+    <div class="card">
+      <div class="ch">
+        <span class="ct">Histórico de Uso</span>
+        <div style="display:flex;gap:6px">
+          <select id="histFilter" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-family:'Inter',sans-serif;font-size:11.5px" onchange="renderHist()">
+            <option value="">Todos</option>
+            <option value="COMP">💻 Computadores</option>
+            <option value="TAB">🖥️ Tablets</option>
+            <option value="CEL">📱 Celulares</option>
+            <option value="NOTE">💾 Notebooks</option>
+          </select>
+          <button class="btn btn-red btn-sm" onclick="clearUsage()">Limpar tudo</button>
+        </div>
+      </div>
+      <div class="cb" id="usageLog" style="max-height:480px;overflow-y:auto"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="ch"><span class="ct">Heatmap de Uso · Semana <span id="hmWk">A</span></span></div>
+      <div class="cb"><div class="tl-grid" id="tl-grid"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANO DE AÇÃO -->
+<div id="sec-plano" class="sec">
+  <div class="stitle">Plano de Ação Pedagógico — Ensino Médio</div>
+  <div class="ssub">Uso de plataformas digitais e rodízio A/B fundamentados em evidências da ciência cognitiva · Turno tarde/noite · Cursos regulares e técnicos</div>
+
+  <div class="plan-sec">
+    <div class="plan-sec-title">🧠 Fundamentação Científica</div>
+    <div class="plan-principle">
+      <div class="plan-p-icon">📉</div>
+      <div>
+        <div class="plan-p-title">Curva do Esquecimento — Ebbinghaus (1885)</div>
+        <div class="plan-p-text">O aluno do EM noturno/tarde enfrenta desafio adicional: jornada dupla (trabalho + escola) aumenta a interferência e o esquecimento. O rodízio A/B cria <strong>intervalo de ~7 dias</strong> entre instrução e recuperação via Tarefas SP — ponto ótimo onde a memória está prestes a degradar, e o esforço de recuperação é maximamente eficaz para consolidação.</div>
+        <span class="plan-p-tag" style="background:#eff6ff;color:#1d4ed8">Espaçamento: ~7 dias</span>
+        <span class="plan-p-tag" style="background:#f0fdf4;color:#15803d">Retenção +200% vs. sem revisão</span>
+      </div>
+    </div>
+    <div class="plan-principle">
+      <div class="plan-p-icon">🔁</div>
+      <div>
+        <div class="plan-p-title">Recuperação Ativa (Retrieval Practice) — Roediger & Karpicke (2006)</div>
+        <div class="plan-p-text">As Tarefas SP funcionam como ferramenta de recuperação ativa: o aluno <strong>gera</strong> respostas em vez de reconhecê-las. Para o aluno do EM — especialmente o trabalhador estudante — o "testing effect" é particularmente valioso porque consolida a aprendizagem de forma eficiente mesmo com tempo de estudo limitado. Plataformas fixas (Red.Leit · Inglês) garantem prática distribuída semanal nos componentes de maior peso no ENEM.</div>
+        <span class="plan-p-tag" style="background:#f5f3ff;color:#7c3aed">Testing Effect</span>
+        <span class="plan-p-tag" style="background:#f0fdf4;color:#15803d">Utilidade Alta (Dunlosky et al., 2013)</span>
+      </div>
+    </div>
+    <div class="plan-principle">
+      <div class="plan-p-icon">⚡</div>
+      <div>
+        <div class="plan-p-title">Dificuldade Desejável — Bjork & Bjork (2011)</div>
+        <div class="plan-p-text">A alternância entre instrução explícita e recuperação digital gera <strong>esforço produtivo</strong>. O aluno não acessa a plataforma toda semana no mesmo componente — a lacuna cria dificuldade que parece obstáculo mas produz aprendizado mais duradouro (spaced practice + interleaving). Para cursos técnicos (ADM, DES), a mesma lógica se aplica: alternar entre instrução técnica e recuperação digital fortalece esquemas profissionais.</div>
+        <span class="plan-p-tag" style="background:#fffbeb;color:#d97706">Interleaving</span>
+        <span class="plan-p-tag" style="background:#fffbeb;color:#d97706">Spaced Practice</span>
+      </div>
+    </div>
+    <div class="plan-principle">
+      <div class="plan-p-icon">🎯</div>
+      <div>
+        <div class="plan-p-title">Instrução Explícita — Rosenshine (2012); Archer & Hughes (2011)</div>
+        <div class="plan-p-text">A semana <em>sem</em> plataforma (semana de instrução) é ativa: modelagem cognitiva externalizada, prática guiada com alta taxa de resposta, verificação de compreensão frequente. A plataforma na semana seguinte verifica e consolida. Para alunos que trabalham, a IE reduz a carga extrínseca (Sweller, 1988): estrutura clara e objetivos explícitos são especialmente importantes quando o tempo de concentração é limitado pela fadiga. A taxa de ~80% de sucesso na prática guiada mantém motivação e evita desengajamento crônico.</div>
+        <span class="plan-p-tag" style="background:#ecfdf5;color:#15803d">I faço → Nós fazemos → Você faz</span>
+        <span class="plan-p-tag" style="background:#ecfdf5;color:#15803d">Taxa de sucesso ≥80%</span>
+      </div>
+    </div>
+    <div class="plan-principle">
+      <div class="plan-p-icon">⚖️</div>
+      <div>
+        <div class="plan-p-title">Equidade Epistêmica — Hirsch (2006); Engelmann (1982)</div>
+        <div class="plan-p-text">O EM de escola pública atende majoritariamente alunos de baixa renda, muitos já trabalhando. A IE + plataformas digitais estruturadas <strong>protege esses alunos</strong> da dependência do capital cultural externo: o que não é ensinado explicitamente, esses alunos simplesmente não aprendem — ao contrário de alunos com mais recursos. O rodízio garante que nenhum componente seja negligenciado e que <em>todos</em> tenham acesso digital estruturado, independente do turno de trabalho.</div>
+        <span class="plan-p-tag" style="background:#fef2f2;color:#dc2626">Justiça Epistêmica</span>
+        <span class="plan-p-tag" style="background:#f1f5f9;color:#475569">Knowledge Gap</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan-sec">
+    <div class="plan-sec-title">🎯 Objetivos (SMART)</div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="goal-card" style="background:#ecfdf5;border-color:#a7f3d0">
+        <div class="goal-num" style="color:#059669">Meta 1 · Cobertura</div>
+        <div class="goal-title">100% das turmas acessam plataformas a cada ciclo A/B de 2 semanas</div>
+        <div class="goal-text">Todas as 9 turmas (5 regulares + 4 técnicas) realizam Tarefas SP nos componentes curriculares básicos ao final de cada ciclo. As plataformas fixas Red.Leit e Inglês são executadas toda semana para os segmentos previstos.</div>
+      </div>
+      <div class="goal-card" style="background:#eff6ff;border-color:#bfdbfe">
+        <div class="goal-num" style="color:#2563eb">Meta 2 · Retenção</div>
+        <div class="goal-title">Espaçamento mínimo de 7 dias entre instrução e recuperação digital</div>
+        <div class="goal-text">O rodízio A/B garante que o professor ensine o conteúdo explicitamente na semana sem plataforma, e que a recuperação via Tarefas SP ocorra ~7 dias depois — ativando o mecanismo de espaçamento ótimo para o aluno trabalhador estudante.</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="goal-card" style="background:#f5f3ff;border-color:#ddd6fe">
+        <div class="goal-num" style="color:#7c3aed">Meta 3 · Logística</div>
+        <div class="goal-title">Zero conflitos de laboratório por semana com os 5 ambientes</div>
+        <div class="goal-text">Os 5 ambientes são gerenciados pelo sistema para acomodar todas as sessões simultâneas. A Sala de Vídeo absorve o excedente quando plataformas fixas esgotam as 4 salas principais.</div>
+      </div>
+      <div class="goal-card" style="background:#fffbeb;border-color:#fde68a">
+        <div class="goal-num" style="color:#d97706">Meta 4 · Cursos Técnicos</div>
+        <div class="goal-title">Integração digital no currículo técnico (ADM e DES)</div>
+        <div class="goal-text">As turmas técnicas (2ADM, 2DES, 3ADM, 3DES) têm acesso às plataformas digitais nos componentes da base comum (L.Port, Red.Leit, Inglês) e usam os ambientes tecnológicos também para práticas de suas habilitações profissionais.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan-sec">
+    <div class="plan-sec-title">📌 Ações Estruturantes</div>
+    <table class="plan-tbl">
+      <thead><tr><th>Ação</th><th>Responsável</th><th>Periodicidade</th><th>Indicador</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Executar rodízio A/B</strong> — Semana A: L.Port + Arte; Semana B: Mat + Física + Bio + Qui + Geo + Hist + Filo + Socio</td><td>Coordenação + Professores</td><td>Semanal</td><td>% turmas atendidas</td></tr>
+        <tr><td><strong>Plataformas fixas</strong> — Paulo/Red.Leit (1A,1B,1C,2C,3H,3ADM) e Jéssica/Inglês (1A,1B,1C,2C,3H,2ADM,2DES) toda semana</td><td>Paulo + Jéssica</td><td>Toda semana</td><td>Sessões realizadas/agendadas</td></tr>
+        <tr><td><strong>Instrução explícita</strong> na semana sem plataforma: modelagem externalizada, prática guiada ≥80% acerto, verificação frequente</td><td>Todos os professores</td><td>Toda semana</td><td>Taxa de acerto na prática guiada</td></tr>
+        <tr><td><strong>Comunicar semana vigente</strong> (A ou B) toda segunda-feira a todos os professores</td><td>Coordenação</td><td>Toda segunda</td><td>Comunicado enviado</td></tr>
+        <tr><td><strong>Registro de dispositivos</strong> — cadastrar e atualizar equipamentos por ambiente</td><td>Coordenação</td><td>Mensal</td><td>Inventário atualizado</td></tr>
+        <tr><td><strong>ATPC pedagógica</strong> — análise de resultados das plataformas e ajuste de sequência instrucional</td><td>Coordenação + Gestão</td><td>Quinzenal</td><td>Ata registrada</td></tr>
+        <tr><td><strong>Verificação de equipamentos</strong> — funcionamento e carga de dispositivos móveis</td><td>Apoio / Coordenação</td><td>Quinzenal</td><td>% dispositivos operacionais</td></tr>
+        <tr><td><strong>Monitorar ELETIVA</strong> — garantir que as turmas regulares (1A,1B,1C,2C,3H) realizem a eletiva às segundas P6,P7 sem interferir com as plataformas</td><td>Coordenação</td><td>Semanal</td><td>ELETIVA realizada sem conflito</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="plan-sec">
+    <div class="plan-sec-title">📊 Indicadores de Monitoramento</div>
+    <table class="plan-tbl">
+      <thead><tr><th>Indicador</th><th>Meta</th><th>Periodicidade</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>% turmas que realizaram Tarefas SP por ciclo A/B</td><td>100%</td><td>Quinzenal</td><td>Registro do sistema</td></tr>
+        <tr><td>Sessões de plataforma fixa realizadas vs. agendadas</td><td>≥95%</td><td>Semanal</td><td>Cronograma + Registro</td></tr>
+        <tr><td>Conflitos de laboratório por semana</td><td>0</td><td>Semanal</td><td>Aba Distribuição</td></tr>
+        <tr><td>% dispositivos operacionais por ambiente</td><td>≥90%</td><td>Quinzenal</td><td>Aba Dispositivos</td></tr>
+        <tr><td>Taxa de uso dos 5 ambientes (sessões/capacidade)</td><td>≥70%</td><td>Mensal</td><td>Heatmap de Uso</td></tr>
+        <tr><td>Componentes sem acesso digital em alguma turma/mês</td><td>0</td><td>Mensal</td><td>Aba Análise</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="plan-sec">
+    <div class="plan-sec-title">📚 Referências Centrais</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:var(--slate)">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Rosenshine, B. (2012).</strong> Principles of Instruction. <em>American Educator.</em></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Kirschner, Sweller & Clark (2006).</strong> Why Minimal Guidance During Instruction Does Not Work. <em>Educational Psychologist.</em></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Roediger & Karpicke (2006).</strong> Test-Enhanced Learning. <em>Psychological Science.</em></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Bjork & Bjork (2011).</strong> Making Things Hard on Yourself, But in a Good Way. <em>Psychology and the Real World.</em></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Sweller, J. (1988, 2011).</strong> Cognitive Load Theory. Gestão da carga cognitiva e formação de esquemas mentais.</div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Dunlosky et al. (2013).</strong> Improving Students' Learning. <em>Psychological Science in the Public Interest.</em></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Hirsch, E.D. (2006).</strong> The Knowledge Deficit. Equidade e conhecimento acumulado como base para pensamento crítico.</div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:7px;padding:10px 12px"><strong>Stockard et al. (2018).</strong> The Effectiveness of Direct Instruction. <em>Review of Educational Research.</em></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANÁLISE -->
+<div id="sec-analise" class="sec">
+  <div class="stitle">Análise Geral</div>
+  <div class="ssub">Visão consolidada · Semana <span id="anlWk">A</span></div>
+  <div class="stats" id="statsRow"></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><span class="ct">Dispositivos por tipo</span></div>
+    <div class="cb"><div id="devTypeStats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ch"><span class="ct">Sessões fixas por turma</span></div><div class="cb" id="classFix"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Dispositivos por ambiente</span></div><div class="cb" id="devByRoom"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">Rodízio A × B — componentes curriculares</span></div>
+    <div class="cb" id="rotTable"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DADOS HORÁRIO EM — 25/05/2026 (fiel ao PDF)
+// ═══════════════════════════════════════════════════════════
+
+// Plataformas Fixas: Red.Leit (Paulo) + Inglês (Jéssica)
+const FIX=[
+  // ── SEGUNDA ──
+  {d:'Segunda',p:1,cl:'2DES',tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Segunda',p:2,cl:'2DES',tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Segunda',p:4,cl:'1A', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Segunda',p:4,cl:'1B', tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Segunda',p:5,cl:'1A', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Segunda',p:5,cl:'1B', tc:'Jéssica',sub:'ING',room:'S20'},
+  // ── TERÇA ──
+  {d:'Terça',  p:4,cl:'1B', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Terça',  p:5,cl:'1B', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Terça',  p:6,cl:'1A', tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Terça',  p:7,cl:'1A', tc:'Jéssica',sub:'ING',room:'S20'},
+  // ── QUARTA ──
+  {d:'Quarta', p:1,cl:'3ADM',tc:'Paulo', sub:'RL', room:'S18'},
+  {d:'Quarta', p:4,cl:'2C', tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Quarta', p:5,cl:'2C', tc:'Jéssica',sub:'ING',room:'S20'},
+  // ── QUINTA ──
+  {d:'Quinta', p:1,cl:'2ADM',tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Quinta', p:2,cl:'2ADM',tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Quinta', p:4,cl:'3H', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Quinta', p:5,cl:'3H', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Quinta', p:6,cl:'1C', tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Quinta', p:7,cl:'1C', tc:'Jéssica',sub:'ING',room:'S20'},
+  // ── SEXTA ──
+  {d:'Sexta',  p:4,cl:'2C', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Sexta',  p:5,cl:'2C', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Sexta',  p:6,cl:'1C', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Sexta',  p:6,cl:'3H', tc:'Jéssica',sub:'ING',room:'S20'},
+  {d:'Sexta',  p:7,cl:'1C', tc:'Paulo',  sub:'RL', room:'S18'},
+  {d:'Sexta',  p:7,cl:'3H', tc:'Jéssica',sub:'ING',room:'S20'},
+];
+
+// TSP Semana A — L.Port. + Arte
+const TSP_A=[
+  // Paulo/L.Port (non-RL)
+  {d:'Segunda',p:1,cl:'2C',  tc:'Paulo', sub:'L.Port.'},
+  {d:'Segunda',p:2,cl:'2C',  tc:'Paulo', sub:'L.Port.'},
+  {d:'Terça',  p:6,cl:'2C',  tc:'Paulo', sub:'L.Port.'},
+  {d:'Terça',  p:7,cl:'2C',  tc:'Paulo', sub:'L.Port.'},
+  {d:'Quarta', p:3,cl:'2DES',tc:'Paulo', sub:'L.Port.'},
+  {d:'Quarta', p:6,cl:'2ADM',tc:'Paulo', sub:'L.Port.'},
+  {d:'Quarta', p:7,cl:'2ADM',tc:'Paulo', sub:'L.Port.'},
+  {d:'Quinta', p:1,cl:'2DES',tc:'Paulo', sub:'L.Port.'},
+  {d:'Quinta', p:2,cl:'2DES',tc:'Paulo', sub:'L.Port.'},
+  // Elaine/L.Port
+  {d:'Segunda',p:1,cl:'3ADM',tc:'Elaine',sub:'L.Port.'},
+  {d:'Segunda',p:2,cl:'3ADM',tc:'Elaine',sub:'L.Port.'},
+  {d:'Terça',  p:4,cl:'1A',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Terça',  p:5,cl:'1A',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Terça',  p:6,cl:'1C',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Terça',  p:7,cl:'1C',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quarta', p:3,cl:'3ADM',tc:'Elaine',sub:'L.Port.'},
+  {d:'Quarta', p:6,cl:'3DES',tc:'Elaine',sub:'L.Port.'},
+  {d:'Quarta', p:7,cl:'3DES',tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:1,cl:'1C',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:2,cl:'1C',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:4,cl:'1B',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:5,cl:'1B',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:6,cl:'3H',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Quinta', p:7,cl:'3H',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Sexta',  p:1,cl:'3DES',tc:'Elaine',sub:'L.Port.'},
+  {d:'Sexta',  p:2,cl:'3DES',tc:'Elaine',sub:'L.Port.'},
+  {d:'Sexta',  p:4,cl:'1B',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Sexta',  p:6,cl:'1A',  tc:'Elaine',sub:'L.Port.'},
+  {d:'Sexta',  p:7,cl:'1A',  tc:'Elaine',sub:'L.Port.'},
+  // Ângelo/Arte (não P.V., não ELETIVA)
+  {d:'Terça',  p:1,cl:'2C',  tc:'Ângelo',sub:'Arte'},
+  {d:'Terça',  p:6,cl:'1B',  tc:'Ângelo',sub:'Arte'},
+  {d:'Terça',  p:7,cl:'1B',  tc:'Ângelo',sub:'Arte'},
+  {d:'Quarta', p:1,cl:'1A',  tc:'Ângelo',sub:'Arte'},
+  {d:'Quarta', p:2,cl:'1A',  tc:'Ângelo',sub:'Arte'},
+  {d:'Quarta', p:6,cl:'1C',  tc:'Ângelo',sub:'Arte'},
+  {d:'Quarta', p:7,cl:'1C',  tc:'Ângelo',sub:'Arte'},
+];
+
+// TSP Semana B — Mat + Física + Bio + Qui + Geo + Hist + Filo + Socio
+const TSP_B=[
+  // Sandra/Mat
+  {d:'Segunda',p:1,cl:'1A',  tc:'Sandra',sub:'Mat.'},
+  {d:'Segunda',p:2,cl:'1A',  tc:'Sandra',sub:'Mat.'},
+  {d:'Terça',  p:1,cl:'1B',  tc:'Sandra',sub:'Mat.'},
+  {d:'Terça',  p:2,cl:'1B',  tc:'Sandra',sub:'Mat.'},
+  {d:'Terça',  p:3,cl:'1C',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quarta', p:4,cl:'1A',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quarta', p:5,cl:'1A',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quarta', p:6,cl:'2C',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quarta', p:7,cl:'2C',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quinta', p:6,cl:'1B',  tc:'Sandra',sub:'Mat.'},
+  {d:'Quinta', p:7,cl:'1B',  tc:'Sandra',sub:'Mat.'},
+  {d:'Sexta',  p:6,cl:'2C',  tc:'Sandra',sub:'Mat.'},
+  {d:'Sexta',  p:7,cl:'2C',  tc:'Sandra',sub:'Mat.'},
+  // Cleusa/Mat
+  {d:'Segunda',p:1,cl:'3DES',tc:'Cleusa',sub:'Mat.'},
+  {d:'Segunda',p:2,cl:'3DES',tc:'Cleusa',sub:'Mat.'},
+  {d:'Segunda',p:3,cl:'2ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Segunda',p:4,cl:'3H',  tc:'Cleusa',sub:'Mat.'},
+  {d:'Segunda',p:5,cl:'3H',  tc:'Cleusa',sub:'Mat.'},
+  {d:'Quarta', p:1,cl:'2ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quarta', p:2,cl:'2ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quarta', p:3,cl:'3H',  tc:'Cleusa',sub:'Mat.'},
+  {d:'Quarta', p:4,cl:'3ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quinta', p:1,cl:'3ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quinta', p:2,cl:'3ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quinta', p:3,cl:'2DES',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quinta', p:4,cl:'2DES',tc:'Cleusa',sub:'Mat.'},
+  {d:'Quinta', p:5,cl:'2ADM',tc:'Cleusa',sub:'Mat.'},
+  {d:'Sexta',  p:3,cl:'3H',  tc:'Cleusa',sub:'Mat.'},
+  {d:'Sexta',  p:4,cl:'3DES',tc:'Cleusa',sub:'Mat.'},
+  {d:'Sexta',  p:5,cl:'3DES',tc:'Cleusa',sub:'Mat.'},
+  // Ricardo/Física
+  {d:'Segunda',p:1,cl:'1C',  tc:'Ricardo',sub:'Física'},
+  {d:'Segunda',p:2,cl:'1C',  tc:'Ricardo',sub:'Física'},
+  {d:'Segunda',p:4,cl:'2C',  tc:'Ricardo',sub:'Física'},
+  {d:'Segunda',p:5,cl:'2C',  tc:'Ricardo',sub:'Física'},
+  {d:'Segunda',p:6,cl:'3ADM',tc:'Ricardo',sub:'Física'},
+  {d:'Segunda',p:7,cl:'3ADM',tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:1,cl:'1B',  tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:2,cl:'1B',  tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:4,cl:'2ADM',tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:5,cl:'2ADM',tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:6,cl:'1A',  tc:'Ricardo',sub:'Física'},
+  {d:'Quarta', p:7,cl:'1A',  tc:'Ricardo',sub:'Física'},
+  {d:'Sexta',  p:4,cl:'3H',  tc:'Ricardo',sub:'Física'},
+  {d:'Sexta',  p:5,cl:'3H',  tc:'Ricardo',sub:'Física'},
+  {d:'Sexta',  p:6,cl:'2DES',tc:'Ricardo',sub:'Física'},
+  {d:'Sexta',  p:7,cl:'2DES',tc:'Ricardo',sub:'Física'},
+  // Ysma/Bio
+  {d:'Segunda',p:3,cl:'2C',  tc:'Ysma',sub:'Bio.'},
+  {d:'Segunda',p:4,cl:'2ADM',tc:'Ysma',sub:'Bio.'},
+  {d:'Terça',  p:3,cl:'2C',  tc:'Ysma',sub:'Bio.'},
+  {d:'Quarta', p:3,cl:'2ADM',tc:'Ysma',sub:'Bio.'},
+  {d:'Quarta', p:6,cl:'2DES',tc:'Ysma',sub:'Bio.'},
+  {d:'Quarta', p:7,cl:'2DES',tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:1,cl:'1C',  tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:2,cl:'1C',  tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:4,cl:'1A',  tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:5,cl:'1A',  tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:6,cl:'1B',  tc:'Ysma',sub:'Bio.'},
+  {d:'Sexta',  p:7,cl:'1B',  tc:'Ysma',sub:'Bio.'},
+  // Ysma/Qui
+  {d:'Terça',  p:4,cl:'2ADM',tc:'Ysma',sub:'Qui.'},
+  {d:'Terça',  p:5,cl:'2ADM',tc:'Ysma',sub:'Qui.'},
+  {d:'Terça',  p:6,cl:'2DES',tc:'Ysma',sub:'Qui.'},
+  {d:'Terça',  p:7,cl:'2DES',tc:'Ysma',sub:'Qui.'},
+  {d:'Quarta', p:4,cl:'1B',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quarta', p:5,cl:'1B',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:1,cl:'1A',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:2,cl:'1A',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:3,cl:'1C',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:4,cl:'1C',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:6,cl:'2C',  tc:'Ysma',sub:'Qui.'},
+  {d:'Quinta', p:7,cl:'2C',  tc:'Ysma',sub:'Qui.'},
+  // Edson/Geo + Aprof.Geo
+  {d:'Terça',  p:1,cl:'2DES',tc:'Edson',sub:'Geo.'},
+  {d:'Terça',  p:2,cl:'2DES',tc:'Edson',sub:'Geo.'},
+  {d:'Quarta', p:6,cl:'3H',  tc:'Edson',sub:'Geo.'},
+  {d:'Quarta', p:7,cl:'3H',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:1,cl:'1B',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:2,cl:'1B',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:4,cl:'2C',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:5,cl:'2C',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:6,cl:'1A',  tc:'Edson',sub:'Geo.'},
+  {d:'Quinta', p:7,cl:'1A',  tc:'Edson',sub:'Geo.'},
+  {d:'Sexta',  p:6,cl:'2ADM',tc:'Edson',sub:'Geo.'},
+  {d:'Sexta',  p:7,cl:'2ADM',tc:'Edson',sub:'Geo.'},
+  // Edson/Socio
+  {d:'Segunda',p:1,cl:'3H',  tc:'Edson',sub:'Socio.'},
+  {d:'Segunda',p:2,cl:'3H',  tc:'Edson',sub:'Socio.'},
+  {d:'Terça',  p:3,cl:'2ADM',tc:'Edson',sub:'Socio.'},
+  {d:'Quarta', p:3,cl:'2DES',tc:'Edson',sub:'Socio.'},
+  {d:'Sexta',  p:1,cl:'2ADM',tc:'Edson',sub:'Socio.'},
+  // Val/Hist
+  {d:'Segunda',p:1,cl:'1B',  tc:'Val',sub:'Hist.'},
+  {d:'Segunda',p:2,cl:'1B',  tc:'Val',sub:'Hist.'},
+  {d:'Terça',  p:6,cl:'2ADM',tc:'Val',sub:'Hist.'},
+  {d:'Terça',  p:7,cl:'2ADM',tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:1,cl:'2C',  tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:2,cl:'2C',  tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:4,cl:'2DES',tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:5,cl:'2DES',tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:6,cl:'3ADM',tc:'Val',sub:'Hist.'},
+  {d:'Quarta', p:7,cl:'3ADM',tc:'Val',sub:'Hist.'},
+  {d:'Quinta', p:4,cl:'1A',  tc:'Val',sub:'Hist.'},
+  {d:'Quinta', p:5,cl:'1A',  tc:'Val',sub:'Hist.'},
+  {d:'Quinta', p:6,cl:'3DES',tc:'Val',sub:'Hist.'},
+  {d:'Quinta', p:7,cl:'3DES',tc:'Val',sub:'Hist.'},
+  {d:'Sexta',  p:4,cl:'1C',  tc:'Val',sub:'Hist.'},
+  {d:'Sexta',  p:5,cl:'1C',  tc:'Val',sub:'Hist.'},
+  // Val/Filo + Aprof.Filo
+  {d:'Terça',  p:1,cl:'1C',  tc:'Val',sub:'Filo.'},
+  {d:'Terça',  p:2,cl:'1C',  tc:'Val',sub:'Filo.'},
+  {d:'Terça',  p:3,cl:'1A',  tc:'Val',sub:'Filo.'},
+  {d:'Quinta', p:1,cl:'3H',  tc:'Val',sub:'Filo.'},
+  {d:'Quinta', p:3,cl:'1B',  tc:'Val',sub:'Filo.'},
+  {d:'Sexta',  p:1,cl:'3H',  tc:'Val',sub:'Filo.'},
+  {d:'Sexta',  p:2,cl:'1B',  tc:'Val',sub:'Filo.'},
+  {d:'Sexta',  p:3,cl:'1A',  tc:'Val',sub:'Filo.'},
+];
+
+// ── META ────────────────────────────────────────────────────
+const DEFAULT_ROOMS=[
+  {k:'S18',name:'Sala 18',         color:'#3b82f6'},
+  {k:'S20',name:'Sala 20',         color:'#10b981'},
+  {k:'ACC',name:'Acessa',          color:'#f59e0b'},
+  {k:'PPM',name:'Prontos p/ Mundo',color:'#8b5cf6'},
+  {k:'SV', name:'Sala de Vídeo',   color:'#e11d48'},
+];
+const PLAB={
+  RL: {name:'Redação e Leitura',label:'Red.Paulista+Leit.',color:'#059669'},
+  ING:{name:'Inglês',           label:'Plataforma Inglês', color:'#3b82f6'},
+};
+const PDEF=[
+  {id:1,lb:'1ª',time:'14h30–15h20'},
+  {id:2,lb:'2ª',time:'15h20–16h10'},
+  {id:3,lb:'3ª',time:'16h20–17h10'},
+  {id:4,lb:'4ª',time:'17h10–18h00'},
+  {id:5,lb:'5ª',time:'18h00–18h50'},
+  {id:'J',lb:'🍽',time:'18h50–19h50',isDinner:true},
+  {id:6,lb:'6ª',time:'19h50–20h40'},
+  {id:7,lb:'7ª',time:'20h40–21h30'},
+];
+const DAYS=['Segunda','Terça','Quarta','Quinta','Sexta'];
+const DLAB={Segunda:'Segunda-feira',Terça:'Terça-feira',Quarta:'Quarta-feira',Quinta:'Quinta-feira',Sexta:'Sexta-feira'};
+const CLS=['1A','1B','1C','2C','3H','2ADM','2DES','3ADM','3DES'];
+const REG_CLS=['1A','1B','1C','2C','3H'];
+const TECH_CLS=['2ADM','2DES','3ADM','3DES'];
+const DEV_TYPES=[{k:'COMP',label:'Computador',icon:'💻',color:'#3b82f6'},{k:'TAB',label:'Tablet',icon:'🖥️',color:'#8b5cf6'},{k:'CEL',label:'Celular',icon:'📱',color:'#10b981'},{k:'NOTE',label:'Notebook',icon:'💾',color:'#f59e0b'}];
+const GOAL_LABELS={rl:'Red.Leit.',ing:'Inglês',tsp:'Tarefas SP',pesq:'Pesquisa',aval:'Avaliação',outr:'Outra'};
+const MAX_ROOMS=5;
+
+// ── STATE ─────────────────────────────────────────────────
+let CW='A', activeDay='Segunda', devTypeSelected='COMP', activeDevTab='registro';
+let ROOMS=JSON.parse(localStorage.getItem('em_rooms')||'null')||DEFAULT_ROOMS.map(r=>({...r}));
+let DEVICES=JSON.parse(localStorage.getItem('em_devices')||'[]');
+let USELOG=JSON.parse(localStorage.getItem('em_uselog')||'[]');
+
+function save(){localStorage.setItem('em_rooms',JSON.stringify(ROOMS));localStorage.setItem('em_devices',JSON.stringify(DEVICES));localStorage.setItem('em_uselog',JSON.stringify(USELOG));}
+function getRoom(k){return ROOMS.find(r=>r.k===k)||{k,name:k,color:'#64748b'};}
+function getTsp(w){return w==='A'?TSP_A:TSP_B;}
+function isEletiva(day,period,cl){return day==='Segunda'&&(period===6||period===7)&&REG_CLS.includes(cl);}
+
+// ── LOGIC ─────────────────────────────────────────────────
+function sessionsByPeriod(day,period,w){
+  if(period==='J') return{fix:[],tsp:[],all:[]};
+  const fixS=FIX.filter(f=>f.d===day&&Number(f.p)===Number(period));
+  const tspS=getTsp(w).filter(t=>t.d===day&&Number(t.p)===Number(period));
+  const fixCls=new Set(fixS.map(f=>f.cl));
+  const tspF=tspS.filter(t=>!fixCls.has(t.cl));
+  return{fix:fixS,tsp:tspF,all:[...fixS,...tspF]};
+}
+
+function assignRooms(day,period,w){
+  const{fix,tsp}=sessionsByPeriod(day,period,w);
+  const assigned=[];const usedRK=new Set();
+  for(const f of fix){const rm=getRoom(f.room);assigned.push({...f,type:'fix',rMeta:rm});usedRK.add(f.room);}
+  const freeRooms=ROOMS.filter(r=>!usedRK.has(r.k));
+  let fi=0;
+  for(const t of tsp){const rm=freeRooms[fi]||null;assigned.push({...t,type:'tsp',room:rm?.k||null,rMeta:rm,conflict:!rm});fi++;}
+  return assigned;
+}
+
+function allConflicts(w){
+  const cf=[];
+  for(const day of DAYS)
+    for(const per of PDEF){
+      if(per.isDinner) continue;
+      const{all}=sessionsByPeriod(day,per.id,w);
+      if(all.length>MAX_ROOMS) cf.push({day,period:per.id,time:per.time,count:all.length,sessions:all});
+    }
+  return cf;
+}
+
+// ── WEEK ──────────────────────────────────────────────────
+function setWeek(w){CW=w;document.getElementById('btnA').className='wkb'+(w==='A'?' on':'');document.getElementById('btnB').className='wkb'+(w==='B'?' on':'');renderAll();}
+
+// ── RENDER ALL ────────────────────────────────────────────
+function renderAll(){
+  renderBanners();renderDayNav();renderDay(activeDay);
+  renderDistribuicao();renderAmbientes();renderAnalise();
+  populateRoomSelects();renderDevices();renderUseSummary();renderDevMap();renderHist();renderHeatmap();
+}
+
+// ── BANNER ────────────────────────────────────────────────
+function mkBanner(el){
+  const isA=CW==='A';el.className='bann '+(isA?'a':'b');
+  const subs=isA?['L.Port.','Arte','+ Red.Leit (Fix)','+ Inglês (Fix)']:['Mat.','Física','Bio/Qui','Geo','Hist/Filo/Socio','+ Red.Leit (Fix)','+ Inglês (Fix)'];
+  el.innerHTML=`<span class="bann-tag">SEM ${CW}</span><div><div class="bann-t">${isA?'Semana A — Tarefas SP: L.Portuguesa · Arte':'Semana B — Tarefas SP: Mat. · Física · Bio · Qui · Geo · Hist · Filo · Socio'}</div><div class="bann-s">Red.Leit (Paulo) + Inglês (Jéssica) ativos toda semana · 5 ambientes</div></div><div class="bann-pills">${subs.map(s=>`<span class="bp ${isA?'a':'b'}">${s}</span>`).join('')}</div>`;
+}
+function renderBanners(){
+  mkBanner(document.getElementById('bann1'));mkBanner(document.getElementById('bann2'));
+  document.getElementById('dist-wk').textContent=CW;
+  document.getElementById('anlWk').textContent=CW;
+  document.getElementById('hmWk').textContent=CW;
+}
+
+// ── DAY NAV ───────────────────────────────────────────────
+function renderDayNav(){document.getElementById('dayNav1').innerHTML=DAYS.map(d=>`<button class="dtab ${d===activeDay?'on':''}" onclick="selectDay('${d}',this)">${DLAB[d]}</button>`).join('');}
+function selectDay(day,btn){activeDay=day;document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderDay(day);}
+
+// ── DAY SCHEDULE ──────────────────────────────────────────
+function renderDay(day){
+  const fmap={};for(const f of FIX)if(f.d===day)fmap[`${f.p}_${f.cl}`]=f;
+  const tmap={};for(const t of getTsp(CW))if(t.d===day)tmap[`${t.p}_${t.cl}`]=t;
+  const isA=CW==='A',wC=isA?'var(--sa)':'var(--sb)';
+  let h='<div class="twrap"><table class="tbl"><thead><tr><th style="min-width:60px">Período</th>';
+  CLS.forEach(cl=>{h+=`<th>${cl}</th>`;});h+='</tr></thead><tbody>';
+  for(const per of PDEF){
+    if(per.isDinner){
+      h+=`<tr><td colspan="${CLS.length+1}" class="dinner-row">🍽 JANTAR · ${per.time}</td></tr>`;
+      continue;
+    }
+    h+=`<tr><td class="pcell">${per.lb}<span style="display:block;font-size:8px;font-weight:400;color:var(--muted);margin-top:1px">${per.time}</span></td>`;
+    for(const cl of CLS){
+      const key=`${per.id}_${cl}`;const fx=fmap[key],ts=tmap[key];
+      const isel=isEletiva(day,per.id,cl);
+      if(isel){h+=`<td><div class="ev ev-el"><div class="ev-name" style="color:var(--el)">ELETIVA</div><div class="ev-tc" style="font-size:8.5px">P6/P7 · Seg</div></div></td>`;continue;}
+      if(!fx&&!ts){h+=`<td></td>`;continue;}
+      const{all}=sessionsByPeriod(day,per.id,CW);const isC=all.length>MAX_ROOMS;
+      let ec='ev ',tags='',label='',tc='';
+      if(fx&&ts){ec+=isA?'ev-fix-a':'ev-fix-b';label=fx.cl;tc=fx.tc;const pl=PLAB[fx.sub];tags+=`<span class="ev-tag" style="background:${pl.color}">${pl.label.substring(0,8)}</span><span class="ev-tag" style="background:${wC}">+TSP</span>`;}
+      else if(fx){ec+='ev-fix';label=fx.cl;tc=fx.tc;const pl=PLAB[fx.sub];const rm=getRoom(fx.room);tags+=`<span class="ev-tag" style="background:${pl.color}">${pl.label.substring(0,8)}</span><span class="ev-tag" style="background:${rm.color}">${rm.name.substring(0,5)}</span>`;}
+      else{ec+=isA?'ev-a':'ev-b';label=ts.cl;tc=ts.tc;tags+=`<span class="ev-tag" style="background:${wC}">${ts.sub.substring(0,7)}</span><span class="ev-tag" style="background:var(--slate)">TSP</span>`;}
+      if(isC)ec+=' ev-conf';
+      h+=`<td><div class="${ec}"><div class="ev-name">${label}</div><div class="ev-tc">${tc}</div><div class="ev-tags">${tags}</div></div></td>`;
+    }
+    h+='</tr>';
+  }
+  h+='</tbody></table></div>';
+  document.getElementById('dayContent').innerHTML=h;
+}
+
+// ── DISTRIBUIÇÃO ──────────────────────────────────────────
+function renderDistribuicao(){
+  let dh='<thead><tr><th>Dia</th><th>Per.</th><th>Horário</th><th>Fix.</th><th>TSP</th><th>Total</th><th>Salas</th></tr></thead><tbody>';
+  let ah='';const cf=allConflicts(CW);
+  for(const day of DAYS){let fd=true;
+    for(const per of PDEF){
+      if(per.isDinner)continue;
+      const{fix,tsp,all}=sessionsByPeriod(day,per.id,CW);if(!all.length)continue;
+      const asgn=assignRooms(day,per.id,CW);const isC=all.length>MAX_ROOMS;
+      const dots=asgn.map(a=>`<div class="rdot" style="background:${a.rMeta?a.rMeta.color:'#dc2626'}" title="${a.rMeta?a.rMeta.name:'Sem sala'}: ${a.cl}">${a.cl.replace('ADM','A').replace('DES','D').substring(0,3)}</div>`).join('');
+      dh+=`<tr style="${isC?'background:var(--err-bg)':''}"><td style="font-weight:600;color:var(--slate);font-size:10.5px">${fd?day:''}</td><td style="font-weight:600">${per.lb}</td><td style="color:var(--muted);font-family:monospace;font-size:9.5px">${per.time}</td><td style="color:var(--fix);font-weight:700">${fix.length}</td><td style="color:${CW==='A'?'var(--sa)':'var(--sb)'};font-weight:700">${tsp.length}</td><td style="font-weight:800;color:${isC?'var(--err)':'var(--navy)'}">${all.length}${isC?'⚠':''}/5</td><td><div class="rooms-dots">${dots}</div></td></tr>`;
+      fd=false;
+      ah+=`<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid var(--border2)"><span style="width:65px;font-size:10px;font-weight:600;color:var(--muted);flex-shrink:0">${day} ${per.lb}</span><span style="font-size:9px;color:var(--muted);width:58px;flex-shrink:0;font-family:monospace">${per.time}</span><div style="display:flex;flex-wrap:wrap;gap:2px;flex:1">${asgn.map(a=>{const bg=a.rMeta?a.rMeta.color:'#dc2626';return`<span style="background:${bg}18;border:1px solid ${bg}40;border-radius:3px;padding:2px 5px;font-size:9px;font-weight:600;color:${bg}">${a.cl}·${a.type==='fix'?(PLAB[a.sub]?.label||a.sub).substring(0,8):a.sub.substring(0,6)}·${a.rMeta?a.rMeta.name.substring(0,5):'SEM SALA'}</span>`;}).join('')}</div>${isC?`<span style="font-size:9px;font-weight:700;color:var(--err);flex-shrink:0">+${all.length-MAX_ROOMS}</span>`:''}</div>`;
+    }
+  }
+  dh+='</tbody>';
+  document.getElementById('demandTbl').innerHTML=dh;
+  document.getElementById('allocMap').innerHTML=ah||'<span style="font-size:12px;color:var(--muted)">Nenhuma sessão neste dia.</span>';
+  let cp='';
+  if(!cf.length){cp=`<div style="padding:12px;text-align:center;font-size:12px;color:var(--fix)">✓ Nenhum conflito com os 5 ambientes na Semana ${CW}!</div>`;}
+  else{for(const c of cf){const per=PDEF.find(p=>String(p.id)===String(c.period));cp+=`<div class="cfl"><div class="cfl-hd">⚠ ${c.day} · ${per?.lb} · ${c.time} — ${c.count}/5</div><div style="font-size:10.5px;color:var(--slate)">${c.sessions.map(s=>FIX.some(f=>f.d===s.d&&Number(f.p)===Number(s.p)&&f.cl===s.cl)?`🟢 ${s.cl}·${PLAB[s.sub]?.label||s.sub}·${s.tc}`:`🔵 ${s.cl}·${s.sub}·${s.tc}`).join('<br>')}</div></div>`;}}
+  document.getElementById('conflictPanel').innerHTML=cp;
+}
+
+// ── AMBIENTES ─────────────────────────────────────────────
+function renderAmbientes(){
+  let rh='',sh='',ph='';const tot=FIX.length;
+  for(const rm of ROOMS){
+    const rs=FIX.filter(f=>f.room===rm.k);const bD={};for(const s of rs){if(!bD[s.d])bD[s.d]=[];bD[s.d].push(s);}
+    rh+=`<div class="rcard"><div class="rhdr" style="background:${rm.color}"><div style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)"></div>${rm.name}<span style="margin-left:auto;font-size:10.5px;opacity:.8">${rs.length}</span></div><div class="rbd">`;
+    if(!rs.length)rh+=`<div style="font-size:11px;color:var(--muted);text-align:center;padding:8px">Sem sessões fixas<br><span style="font-size:9px">disponível para TSP</span></div>`;
+    for(const[d,slots] of Object.entries(bD)){rh+=`<div style="font-size:9px;font-weight:700;color:${rm.color};text-transform:uppercase;letter-spacing:.3px;margin:5px 0 3px">${d}</div>`;for(const s of slots){const pd=PDEF.find(p=>Number(p.id)===Number(s.p));const pl=PLAB[s.sub];rh+=`<div class="rev" style="background:${pl.color}10;border-color:${pl.color}25"><div class="rev-hd">${s.cl}·${pd?.lb} <span style="font-family:monospace;font-size:8.5px;color:var(--muted)">${pd?.time}</span></div><div class="rev-sub">${s.tc}·<span style="color:${pl.color};font-weight:600">${pl.label}</span></div></div>`;}}
+    rh+='</div></div>';
+    const pct=Math.round((rs.length/Math.max(tot,1))*100);sh+=`<div class="pr"><div class="prh"><span class="prl" style="color:${rm.color}">${rm.name}</span><span class="prv">${rs.length}</span></div><div class="prb"><div class="prf" style="width:${pct}%;background:${rm.color}"></div></div></div>`;
+  }
+  document.getElementById('roomCards').innerHTML=rh;document.getElementById('roomStats').innerHTML=sh;
+  for(const[k,pl] of Object.entries(PLAB)){const n=FIX.filter(f=>f.sub===k).length;const pct=Math.round((n/tot)*100);ph+=`<div class="pr"><div class="prh"><span class="prl">${pl.name}</span><span class="prv">${n}</span></div><div class="prb"><div class="prf" style="width:${pct}%;background:${pl.color}"></div></div></div>`;}
+  document.getElementById('platStats').innerHTML=ph;
+}
+
+// ── SETTINGS ──────────────────────────────────────────────
+function openSettings(){
+  let h='';ROOMS.forEach((rm,i)=>{h+=`<div class="field-row"><div class="field"><label>${rm.k}</label><input type="text" id="rn_${i}" value="${rm.name}"></div><div class="field" style="flex:0 0 80px"><label>Cor</label><input type="color" id="rc_${i}" value="${rm.color}" style="height:36px;cursor:pointer;border-radius:6px;padding:2px"></div></div>`;});
+  document.getElementById('roomFields').innerHTML=h;document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('open');}
+function saveSettings(){ROOMS.forEach((rm,i)=>{rm.name=document.getElementById(`rn_${i}`).value||rm.name;rm.color=document.getElementById(`rc_${i}`).value;});save();closeSettings();renderAll();}
+
+// ── DEVICES ───────────────────────────────────────────────
+function populateRoomSelects(){
+  const opts=ROOMS.map(r=>`<option value="${r.k}">${r.name}</option>`).join('');
+  ['devRoom','useRoom'].forEach(id=>{const el=document.getElementById(id);if(el){const prev=el.value;el.innerHTML='<option value="">— selecione —</option>'+opts;if(prev)el.value=prev;}});
+}
+function selDevType(k,btn){devTypeSelected=k;document.querySelectorAll('.dev-type-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function addDevice(){
+  const label=document.getElementById('devLabel').value.trim();const room=document.getElementById('devRoom').value;const qty=parseInt(document.getElementById('devQty').value)||1;const obs=document.getElementById('devObs').value.trim();
+  if(!label){alert('Informe uma identificação.');return;}
+  DEVICES.push({id:'d'+Date.now(),type:devTypeSelected,label,room,qty,obs,addedAt:Date.now()});
+  save();document.getElementById('devLabel').value='';document.getElementById('devObs').value='';document.getElementById('devQty').value='1';
+  renderDevices();renderDevMap();renderAnalise();
+}
+function delDevice(id){if(!confirm('Remover?'))return;DEVICES=DEVICES.filter(d=>d.id!==id);save();renderDevices();renderDevMap();renderAnalise();}
+function renderDevices(){
+  const el=document.getElementById('devList');document.getElementById('devCount').textContent=`${DEVICES.length} dispositivos`;
+  if(!DEVICES.length){el.innerHTML='<div style="text-align:center;font-size:12px;color:var(--muted);padding:20px">Nenhum dispositivo cadastrado ainda.</div>';return;}
+  el.innerHTML=DEVICES.map(d=>{const dt=DEV_TYPES.find(t=>t.k===d.type)||DEV_TYPES[0];const rm=getRoom(d.room);return`<div class="dev-item"><div class="dev-icon">${dt.icon}</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px;color:var(--navy)">${d.label}</div><div style="font-size:11px;color:var(--muted)">Qtd: ${d.qty} · <span style="color:${rm.color}">${rm.name||'Sem sala'}</span>${d.obs?` · ${d.obs}`:''}</div></div><div class="dev-badge" style="background:${dt.color}20;color:${dt.color}">${dt.label}</div><button class="btn btn-red btn-sm" onclick="delDevice('${d.id}')">✕</button></div>`;}).join('');
+}
+function registerUsage(){
+  const devType=document.getElementById('useDevType').value;const qty=parseInt(document.getElementById('useQty').value)||1;const room=document.getElementById('useRoom').value;const cls=document.getElementById('useCls').value;const period=document.getElementById('usePer').value;const day=document.getElementById('useDay').value;const wk=document.getElementById('useWk').value;const teacher=document.getElementById('useTeacher').value.trim();const sub=document.getElementById('useSub').value.trim();const goal=document.getElementById('useGoal').value;
+  if(!cls||!room){alert('Selecione a turma e o ambiente.');return;}
+  USELOG.unshift({id:'u'+Date.now(),devType,qty,room,cls,period,day,wk,teacher,sub,goal,ts:Date.now()});
+  save();renderUseSummary();renderHist();renderHeatmap();renderAnalise();alert('✓ Uso registrado!');
+}
+function renderUseSummary(){
+  const el=document.getElementById('useSummary');if(!el)return;
+  const tot=USELOG.length;const devCounts={};USELOG.forEach(u=>{devCounts[u.devType]=(devCounts[u.devType]||0)+u.qty;});
+  const roomCounts={};USELOG.forEach(u=>{roomCounts[u.room]=(roomCounts[u.room]||0)+1;});
+  let h='';
+  if(!tot){h='<div style="text-align:center;font-size:12px;color:var(--muted);padding:20px">Nenhum uso registrado ainda.</div>';}
+  else{
+    h+=`<div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--slate)">${tot} sessão(ões) registrada(s)</div>`;
+    DEV_TYPES.forEach(dt=>{if(!devCounts[dt.k])return;h+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:18px">${dt.icon}</span><div style="flex:1"><div style="font-size:11.5px;font-weight:600">${dt.label}</div><div style="font-size:10.5px;color:var(--muted)">${devCounts[dt.k]} unidades registradas</div></div></div>`;});
+    h+=`<div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;font-size:11px;color:var(--muted)">`;
+    Object.entries(roomCounts).forEach(([k,n])=>{const rm=getRoom(k);h+=`<div style="color:${rm.color};font-weight:600">${rm.name}: ${n} sessão(ões)</div>`;});h+='</div>';
+  }
+  el.innerHTML=h;
+}
+function renderDevMap(){
+  const el=document.getElementById('devMapView');if(!el)return;
+  let h='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">';
+  for(const rm of ROOMS){
+    const rDevs=DEVICES.filter(d=>d.room===rm.k);const lastUse=USELOG.filter(u=>u.room===rm.k).slice(0,3);
+    h+=`<div class="dev-map-room" style="border-color:${rm.color}40;background:${rm.color}08"><div style="font-size:12px;font-weight:700;color:${rm.color};margin-bottom:6px;display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:${rm.color}"></div>${rm.name}<span style="margin-left:auto;font-size:10px;background:${rm.color}20;color:${rm.color};border-radius:10px;padding:1px 7px">${rDevs.length} tipos</span></div>`;
+    if(!rDevs.length){h+=`<div style="font-size:11px;color:var(--muted);padding:4px">Nenhum dispositivo cadastrado.</div>`;}
+    else{h+='<div class="dev-map-devices">';rDevs.forEach(d=>{const dt=DEV_TYPES.find(t=>t.k===d.type)||DEV_TYPES[0];h+=`<div class="dev-chip" style="background:${dt.color}15;color:${dt.color};border:1px solid ${dt.color}30" onclick="showDevDetail('${d.id}')">${dt.icon} ${d.label} ×${d.qty}</div>`;});h+='</div>';}
+    if(lastUse.length){h+=`<div style="margin-top:8px;border-top:1px solid ${rm.color}20;padding-top:6px"><div style="font-size:9.5px;font-weight:600;color:var(--muted);margin-bottom:4px">ÚLTIMOS USOS</div>`;lastUse.forEach(u=>{const dt=DEV_TYPES.find(t=>t.k===u.devType)||DEV_TYPES[0];h+=`<div style="font-size:10px;color:var(--slate);margin-bottom:2px">${dt.icon} ${u.cls}·${u.day}·${u.period}ª·${GOAL_LABELS[u.goal]||u.goal}</div>`;});h+='</div>';}
+    h+='</div>';
+  }
+  h+='</div>';el.innerHTML=h;
+}
+function showDevDetail(id){
+  const d=DEVICES.find(x=>x.id===id);if(!d)return;
+  const dt=DEV_TYPES.find(t=>t.k===d.type)||DEV_TYPES[0];const rm=getRoom(d.room);
+  const uses=USELOG.filter(u=>u.room===d.room&&u.devType===d.type).slice(0,10);
+  document.getElementById('devModalTitle').innerHTML=`${dt.icon} ${d.label} <button class="modal-close" onclick="closeDevModal()">✕</button>`;
+  let h=`<div style="margin-bottom:14px;padding:12px;background:${dt.color}10;border-radius:8px;border:1px solid ${dt.color}30"><div style="font-size:13px;font-weight:700;margin-bottom:4px">${d.label}</div><div style="font-size:12px;color:var(--slate)">${dt.label} · Qtd: ${d.qty} · <span style="color:${rm.color}">${rm.name}</span>${d.obs?` · ${d.obs}`:''}</div></div>`;
+  h+=`<div style="font-size:12px;font-weight:600;margin-bottom:8px">Histórico neste ambiente (${uses.length}):</div>`;
+  if(!uses.length){h+='<div style="font-size:12px;color:var(--muted)">Nenhum uso registrado ainda.</div>';}
+  else{uses.forEach(u=>{h+=`<div style="padding:7px 0;border-bottom:1px solid var(--border2);font-size:11.5px"><div style="font-weight:600">${u.cls} · ${u.day} · ${u.period}ª · Sem.${u.wk}</div><div style="color:var(--muted)">${u.teacher?u.teacher+' · ':''}${u.sub||'—'} · ${GOAL_LABELS[u.goal]||u.goal} · ${u.qty} unid.</div></div>`;});}
+  document.getElementById('devModalBody').innerHTML=h;document.getElementById('devModal').classList.add('open');
+}
+function closeDevModal(){document.getElementById('devModal').classList.remove('open');}
+function renderHist(){
+  const el=document.getElementById('usageLog');if(!el)return;
+  const filt=document.getElementById('histFilter')?.value||'';
+  const logs=filt?USELOG.filter(u=>u.devType===filt):USELOG;
+  if(!logs.length){el.innerHTML='<div style="text-align:center;font-size:12px;color:var(--muted);padding:20px">Nenhum registro ainda. Use a aba "Registrar Uso" para registrar sessões.</div>';return;}
+  el.innerHTML=logs.map(u=>{const dt=DEV_TYPES.find(t=>t.k===u.devType)||DEV_TYPES[0];const rm=getRoom(u.room);const date=new Date(u.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});return`<div class="ulog-row"><div class="ulog-time">${date}</div><div class="ulog-icon">${dt.icon}</div><div class="ulog-info"><div class="ulog-title">${u.cls} · ${dt.label} ×${u.qty} · <span style="color:${rm.color}">${rm.name}</span></div><div class="ulog-sub">${u.day} · ${u.period}ª · Sem.${u.wk}${u.teacher?' · '+u.teacher:''}${u.sub?' · '+u.sub:''} · <em>${GOAL_LABELS[u.goal]||u.goal}</em></div></div><button onclick="delUsage('${u.id}')" style="border:none;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:2px 5px;border-radius:3px">✕</button></div>`;}).join('');
+}
+function delUsage(id){USELOG=USELOG.filter(u=>u.id!==id);save();renderHist();renderHeatmap();renderAnalise();}
+function clearUsage(){if(!confirm('Limpar todo o histórico?'))return;USELOG=[];save();renderHist();renderHeatmap();renderAnalise();}
+function renderHeatmap(){
+  const el=document.getElementById('tl-grid');if(!el)return;
+  const wkF=CW;const dayUse={};
+  USELOG.filter(u=>u.wk===wkF).forEach(u=>{const k=`${u.day}_${u.period}`;dayUse[k]=(dayUse[k]||0)+u.qty;});
+  const maxUse=Math.max(...Object.values(dayUse),1);
+  let h='<div class="tl-hd"></div>';
+  DAYS.forEach(d=>{h+=`<div class="tl-hd" style="font-size:10px;font-weight:700;color:var(--navy)">${d.substring(0,3)}</div>`;});
+  PDEF.filter(p=>!p.isDinner).forEach(per=>{
+    h+=`<div class="tl-per"><div><div style="font-weight:700;font-size:10px">${per.lb}</div><div style="font-size:8px;color:var(--muted)">${per.time.split('–')[0]}</div></div></div>`;
+    DAYS.forEach(d=>{const k=`${d}_${per.id}`;const n=dayUse[k]||0;const pct=n/maxUse;const bg=n===0?'var(--border2)':`rgba(124,58,237,${0.15+pct*0.75})`;const tc=pct>0.6?'#fff':'var(--navy)';h+=`<div class="tl-cell" style="background:${bg};color:${tc};text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column" title="${d} ${per.lb}: ${n} disp.">${n>0?`<span style="font-weight:700;font-size:11px">${n}</span><span style="font-size:8px">disp.</span>`:''}</div>`;});
+  });
+  el.innerHTML=h;
+}
+function showDevTab(tab,btn){
+  activeDevTab=tab;
+  ['registro','uso','mapa','hist'].forEach(t=>{const el=document.getElementById(`dtab-${t}`);if(el)el.style.display=t===tab?'block':'none';});
+  document.querySelectorAll('[id^="dstab-"]').forEach(b=>b.classList.remove('on'));
+  const map={'registro':'reg','uso':'uso','mapa':'mapa','hist':'hist'};document.getElementById(`dstab-${map[tab]||tab}`)?.classList.add('on');
+  if(tab==='mapa')renderDevMap();if(tab==='hist'){renderHist();renderHeatmap();}
+}
+
+// ── ANÁLISE ───────────────────────────────────────────────
+function renderAnalise(){
+  const cf=allConflicts(CW);const nFix=FIX.length;const nTsp=getTsp(CW).length;const nDev=DEVICES.reduce((s,d)=>s+d.qty,0);
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat"><div class="sv">${nFix}</div><div class="sl">Sessões Fixas/sem.</div></div>
+    <div class="stat"><div class="sv">${nTsp}</div><div class="sl">Tarefas SP Sem.${CW}</div></div>
+    <div class="stat"><div class="sv">${cf.length}</div><div class="sl">Conflitos &gt;5 salas</div></div>
+    <div class="stat"><div class="sv">${DEVICES.length}</div><div class="sl">Tipos cadastrados</div></div>
+    <div class="stat"><div class="sv">${nDev}</div><div class="sl">Total de Unidades</div></div>`;
+  let dts='';
+  DEV_TYPES.forEach(dt=>{const devs=DEVICES.filter(d=>d.type===dt.k);const qty=devs.reduce((s,d)=>s+d.qty,0);const uses=USELOG.filter(u=>u.devType===dt.k).length;dts+=`<div class="dev-stat-card"><div class="dev-stat-icon">${dt.icon}</div><div><div class="dev-stat-v" style="color:${dt.color}">${qty}</div><div class="dev-stat-l">${dt.label}(s)</div><div style="font-size:10px;color:var(--muted);margin-top:2px">${devs.length} cadastro(s) · ${uses} uso(s)</div></div></div>`;});
+  document.getElementById('devTypeStats').innerHTML=dts;
+  const byCl={};CLS.forEach(c=>byCl[c]=0);FIX.forEach(f=>{if(byCl[f.cl]!==undefined)byCl[f.cl]++;});
+  const maxCl=Math.max(...Object.values(byCl),1);
+  document.getElementById('classFix').innerHTML=CLS.map(cl=>{const n=byCl[cl];const pct=Math.round((n/maxCl)*100);const isTech=TECH_CLS.includes(cl);return`<div class="pr"><div class="prh"><span class="prl">${cl}${isTech?` <span style="font-size:9px;color:var(--muted)">(Técnico)</span>`:''}</span><span class="prv">${n}</span></div><div class="prb"><div class="prf" style="width:${pct}%;background:${isTech?'#8b5cf6':'var(--navy)'}"></div></div></div>`;}).join('');
+  let dbr='';ROOMS.forEach(rm=>{const n=DEVICES.filter(d=>d.room===rm.k).reduce((s,d)=>s+d.qty,0);const pct=Math.round((n/Math.max(nDev,1))*100);dbr+=`<div class="pr"><div class="prh"><span class="prl" style="color:${rm.color}">${rm.name}</span><span class="prv">${n}</span></div><div class="prb"><div class="prf" style="width:${pct}%;background:${rm.color}"></div></div></div>`;});
+  document.getElementById('devByRoom').innerHTML=dbr||'<div style="font-size:12px;color:var(--muted)">Cadastre dispositivos para ver.</div>';
+  const tspDef=[
+    {sub:'L.Port. + Arte',icon:'📝',week:'A',desc:'Elaine · Paulo · Ângelo'},
+    {sub:'Red. e Leitura',icon:'✍️',week:'FIXO',desc:'Paulo — toda semana'},
+    {sub:'Inglês',icon:'🌐',week:'FIXO',desc:'Jéssica — toda semana'},
+    {sub:'Mat.',icon:'🔢',week:'B',desc:'Sandra · Cleusa'},
+    {sub:'Física',icon:'⚡',week:'B',desc:'Ricardo'},
+    {sub:'Bio. / Qui.',icon:'🔬',week:'B',desc:'Ysma'},
+    {sub:'Geo.',icon:'🌍',week:'B',desc:'Edson'},
+    {sub:'Hist. / Filo. / Socio.',icon:'📜',week:'B',desc:'Val · Edson'},
+  ];
+  let rt=`<table class="rott"><thead><tr><th>Componente</th><th>Professores</th><th style="text-align:center;color:var(--sa)">Semana A</th><th style="text-align:center;color:var(--sb)">Semana B</th></tr></thead><tbody>`;
+  tspDef.forEach(t=>{
+    const isFixo=t.week==='FIXO';const inA=t.week==='A';const inB=t.week==='B';
+    const hl=!isFixo&&(CW==='A'&&inA||CW==='B'&&inB);
+    rt+=`<tr style="${hl?`background:${CW==='A'?'var(--sa-bg)':'var(--sb-bg)'}`:''}""><td style="font-weight:600">${t.icon} ${t.sub}</td><td style="font-size:10.5px;color:var(--muted)">${t.desc}</td><td style="text-align:center;font-weight:${isFixo||inA?700:400};color:${isFixo?'var(--fix)':inA?'var(--sa)':'var(--muted)'}">${isFixo?'🟢 Toda semana':inA?'💻 Tarefas SP':'📖 Instrução'}</td><td style="text-align:center;font-weight:${isFixo||inB?700:400};color:${isFixo?'var(--fix)':inB?'var(--sb)':'var(--muted)'}">${isFixo?'🟢 Toda semana':inB?'💻 Tarefas SP':'📖 Instrução'}</td></tr>`;
+  });
+  rt+='</tbody></table>';document.getElementById('rotTable').innerHTML=rt;
+}
+
+// ── TABS / EXPORT / INIT ──────────────────────────────────
+function goTab(name,btn){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));document.getElementById('sec-'+name).classList.add('on');btn.classList.add('on');}
+function exportHTML(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`EM_Plataformas_${new Date().toISOString().slice(0,10)}.html`;a.click();}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('topDate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  populateRoomSelects();renderAll();
+});
+</script>
+</body>
+</html>
